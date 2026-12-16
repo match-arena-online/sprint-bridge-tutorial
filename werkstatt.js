@@ -212,7 +212,7 @@ function draw(dt){pn=0;
   const k=snap?1:1-Math.exp(-dt*(end?3:WK.glatt));c.P.lerp(v.set(...P),k);c.L.lerp(v.set(...L),k);c.cam.position.copy(c.P);c.cam.lookAt(c.L);
   water.position.z=f.z;sun.target.position.set(0,f.y,f.z-4);sun.position.set(-12,f.y+28,f.z+8);scene.overrideMaterial=WK.gitter?NETZ:null;sun.castShadow=WK.schatten;ren.render(scene,c.cam)});snap=false;werte()}
 const NETZ=new T.MeshBasicMaterial({wireframe:true,color:'#0b3b3f'});
-function werte(){const n=performance.now();fn++;if(n-fz>500){const i=ren.info.render;window.dispatchEvent(new CustomEvent('werkstatt',{detail:{calls:i.calls,tri:i.triangles,planken:pn,fps:Math.round(fn*1000/(n-fz))}}));fz=n;fn=0}}
+function werte(){const n=performance.now();fn++;if(n-fz>500){const i=ren.info.render;window.dispatchEvent(new CustomEvent('werkstatt',{detail:{calls:i.calls,tri:i.triangles+i.lines/3|0,planken:pn,fps:Math.round(fn*1000/(n-fz))}}));fz=n;fn=0}}
 let old=0;function loop(t){const dt=Math.min(.05,(t-old)/1000||0);old=t;if(mode==='play'){acc+=dt;while(acc>=1/60&&mode==='play'){acc-=1/60;step(1/60)}}else if(mode==='end')time+=dt;if(sichtbar)draw(mode==='pause'?0:dt);requestAnimationFrame(loop)}
 window.werkstattStart=start;start();requestAnimationFrame(loop);
 }}}
